@@ -1,0 +1,121 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.slide{width:100%;aspect-ratio:16/9;background:#fff;font-family:'Inter',Arial,sans-serif;position:relative;overflow:hidden;border:1px solid #e8e8e8;border-radius:8px}
+.deco{position:absolute;top:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:#f0f0f0;opacity:0.5}
+.section-tag{position:absolute;top:4%;left:4%}
+.tag-pill{background:#E8F5F0;border:1px solid #0C664D;border-radius:20px;padding:2px 10px;font-size:10px;color:#0C664D;font-weight:600}
+.title-area{position:absolute;top:11%;left:4%}
+.main-title{font-size:2.6vw;font-weight:800;color:#0C664D;margin-bottom:0.5%}
+.sub{font-size:1.05vw;color:#888}
+.grid{position:absolute;top:30%;left:4%;right:4%;display:grid;grid-template-columns:1fr 1fr;gap:2.5%}
+.obj-card{border-radius:8px;padding:3% 3% 3% 4%;border:1px solid #e0e0e0;cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;opacity:0;transform:translateY(12px)}
+.obj-card.visible{opacity:1;transform:translateY(0);transition:opacity 0.35s ease, transform 0.35s ease}
+.obj-card:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,0.08)}
+.obj-card-g{border-left:3px solid #0C664D;border-radius:0 8px 8px 0}
+.obj-card-r{border-left:3px solid #931926;border-radius:0 8px 8px 0}
+.obj-header{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.obj-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-num{font-size:9px;font-weight:800;letter-spacing:0.5px;margin-bottom:2px}
+.ng{color:#0C664D}.nr{color:#931926}
+.obj-title{font-size:1.05vw;font-weight:700;color:#222;line-height:1.2}
+.obj-body{font-size:0.88vw;color:#555;line-height:1.4;padding-left:38px}
+.obj-cta{font-size:0.75vw;color:#999;padding-left:38px;margin-top:5px;display:flex;align-items:center;gap:4px}
+.overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.45);display:none;align-items:center;justify-content:center;z-index:10}
+.overlay.active{display:flex}
+.modal{background:#fff;border-radius:12px;width:60%;padding:5%;position:relative}
+.modal-tag{font-size:9px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:8px}
+.modal-title{font-size:1.6vw;font-weight:800;color:#0C664D;margin-bottom:4%}
+.modal-title-r{color:#931926}
+.modal-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px}
+.modal-dot{width:6px;height:6px;border-radius:50%;margin-top:4px;flex-shrink:0}
+.dg{background:#0C664D}.dr{background:#931926}
+.modal-text{font-size:0.95vw;color:#444;line-height:1.4}
+.close-btn{position:absolute;top:12px;right:14px;background:none;border:none;cursor:pointer;font-size:16px;color:#999;line-height:1}
+.footer{position:absolute;bottom:0;left:0;right:0;background:#f9f9f9;border-top:1px solid #eee;padding:1.5% 4%;display:flex;justify-content:space-between;align-items:center;z-index:1}
+.footer-label{font-size:10px;color:#888}
+.prog-wrap{display:flex;align-items:center;gap:8px;flex:1;margin:0 20px}
+.prog-track{flex:1;height:4px;background:#e0e0e0;border-radius:2px}
+.prog-fill{height:4px;width:11%;background:#0C664D;border-radius:2px}
+.footer-logo{font-size:10px;font-weight:700;color:#0C664D}
+</style>
+<div class="slide">
+  <div class="deco"></div>
+  <div class="section-tag"><span class="tag-pill">Vue d'ensemble</span></div>
+  <div class="title-area">
+    <div class="main-title">Objectifs pédagogiques</div>
+    <div class="sub">Cliquez sur chaque objectif pour voir le détail du module</div>
+  </div>
+  <div class="grid">
+    <div class="obj-card obj-card-g" id="c0" onclick="openModal(0)">
+      <div class="obj-header">
+        <div class="obj-icon" style="background:#E8F5F0"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#0C664D" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="#0C664D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><div class="obj-num ng">MODULE 1</div><div class="obj-title">Comprendre les enjeux</div></div>
+      </div>
+      <div class="obj-body">Identifier les enjeux humains et économiques, connaître les acteurs clés.</div>
+      <div class="obj-cta"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4.5" stroke="#bbb" stroke-width="1"/><path d="M5 3v3M5 7h.01" stroke="#bbb" stroke-width="1" stroke-linecap="round"/></svg> Voir le détail</div>
+    </div>
+    <div class="obj-card obj-card-r" id="c1" onclick="openModal(1)">
+      <div class="obj-header">
+        <div class="obj-icon" style="background:#F9EBEC"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="2" stroke="#931926" stroke-width="1.5"/><path d="M6 6h4M6 9h3" stroke="#931926" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+        <div><div class="obj-num nr">MODULE 2</div><div class="obj-title">Maîtriser le cadre légal</div></div>
+      </div>
+      <div class="obj-body">Responsabilités, droits du salarié, faute inexcusable, droit de retrait.</div>
+      <div class="obj-cta"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4.5" stroke="#bbb" stroke-width="1"/><path d="M5 3v3M5 7h.01" stroke="#bbb" stroke-width="1" stroke-linecap="round"/></svg> Voir le détail</div>
+    </div>
+    <div class="obj-card obj-card-g" id="c2" onclick="openModal(2)">
+      <div class="obj-header">
+        <div class="obj-icon" style="background:#E8F5F0"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2l1.5 4h4l-3.2 2.5 1.2 4L8 10 4.5 12.5l1.2-4L2.5 6h4L8 2z" stroke="#0C664D" stroke-width="1.3" fill="none"/></svg></div>
+        <div><div class="obj-num ng">MODULES 3 & 4</div><div class="obj-title">Gérer les postes à risques</div></div>
+      </div>
+      <div class="obj-body">Qualifier un PàR, SIS/SIA/SIR, ANCI, règles du travail temporaire.</div>
+      <div class="obj-cta"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4.5" stroke="#bbb" stroke-width="1"/><path d="M5 3v3M5 7h.01" stroke="#bbb" stroke-width="1" stroke-linecap="round"/></svg> Voir le détail</div>
+    </div>
+    <div class="obj-card obj-card-r" id="c3" onclick="openModal(3)">
+      <div class="obj-header">
+        <div class="obj-icon" style="background:#F9EBEC"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2v4M8 10v4M2 8h4M10 8h4" stroke="#931926" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="8" r="2.5" stroke="#931926" stroke-width="1.5"/></svg></div>
+        <div><div class="obj-num nr">MODULE 5</div><div class="obj-title">Mettre en œuvre la prévention</div></div>
+      </div>
+      <div class="obj-body">9 principes de prévention, DUER, panorama des risques en entreprise.</div>
+      <div class="obj-cta"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4.5" stroke="#bbb" stroke-width="1"/><path d="M5 3v3M5 7h.01" stroke="#bbb" stroke-width="1" stroke-linecap="round"/></svg> Voir le détail</div>
+    </div>
+  </div>
+  <div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal" id="modal">
+      <button class="close-btn" onclick="closeModal()">✕</button>
+      <div class="modal-tag" id="m-tag"></div>
+      <div class="modal-title" id="m-title"></div>
+      <div id="m-items"></div>
+    </div>
+  </div>
+  <div class="footer">
+    <span class="footer-label">Objectifs du module</span>
+    <div class="prog-wrap"><div class="prog-track"><div class="prog-fill"></div></div><span style="font-size:10px;color:#888">11%</span></div>
+    <span class="footer-logo">S SERVAGROUPE</span>
+  </div>
+</div>
+<script>
+const modals = [
+  {tag:'Module 1 · ~25 min',title:'Les enjeux de la prévention',color:'#0C664D',dot:'dg',items:['Historique de la sécurité au travail (1700 → aujourd\'hui)','Données de sinistralité : décès, accidents, maladies pro','Portraits de travailleurs victimes d\'accidents réels','Les acteurs de la prévention : Direction, CSE, CARSAT, CPAM, Médecine du travail']},
+  {tag:'Module 2 · ~30 min',title:'Le cadre légal',color:'#931926',dot:'dr',items:['Responsabilité civile, pénale, faute inexcusable de l\'employeur','Obligations du salarié et sanctions disciplinaires','Droit de retrait : conditions, cas justifiés et injustifiés','Droit d\'alerte : procédure, датée, signée','Délégation de pouvoir']},
+  {tag:'Modules 3 & 4 · ~65 min',title:'Postes à risques & travail temporaire',color:'#0C664D',dot:'dg',items:['3 catégories de postes à risques (I, II, III)','Suivi médical : SIS, SIA, SIR — qui, quand, comment','Attestation de non-contre-indication (ANCI)','Répartition des responsabilités EU / ETT','Formation renforcée à la sécurité pour les intérimaires','Les 10 facteurs de pénibilité et le C2P']},
+  {tag:'Module 5 · ~40 min',title:'Prévenir les risques en entreprise',color:'#931926',dot:'dr',items:['Les 9 principes généraux de prévention','Le DUER : obligation, contenu, mise à jour','Identifier les dangers et évaluer les risques','Risques prioritaires : bruit, électrique, CMR, amiante, silice','EPI vs EPC : quelle priorité ?']}
+];
+function openModal(i) {
+  const m = modals[i];
+  document.getElementById('m-tag').textContent = m.tag;
+  document.getElementById('m-tag').style.color = m.color;
+  const t = document.getElementById('m-title');
+  t.textContent = m.title;
+  t.style.color = m.color;
+  document.getElementById('m-items').innerHTML = m.items.map(it =>
+    `<div class="modal-item"><div class="modal-dot ${m.dot}"></div><div class="modal-text">${it}</div></div>`
+  ).join('');
+  document.getElementById('overlay').classList.add('active');
+}
+function closeModal(){document.getElementById('overlay').classList.remove('active')}
+setTimeout(()=>{
+  ['c0','c1','c2','c3'].forEach((id,i)=>setTimeout(()=>document.getElementById(id).classList.add('visible'),i*120));
+},200);
+</script>

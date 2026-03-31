@@ -1,0 +1,113 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.slide{width:100%;aspect-ratio:16/9;background:#fff;font-family:'Inter',Arial,sans-serif;position:relative;overflow:hidden;border:1px solid #e8e8e8;border-radius:8px}
+.deco{position:absolute;top:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:#f0f0f0;opacity:0.5}
+.section-tag{position:absolute;top:4%;left:4%}
+.tag-pill{background:#E8F5F0;border:1px solid #0C664D;border-radius:20px;padding:2px 10px;font-size:10px;color:#0C664D;font-weight:600}
+.title-area{position:absolute;top:11%;left:4%}
+.main-title{font-size:2.6vw;font-weight:800;color:#0C664D;margin-bottom:0.3%}
+.sub{font-size:1vw;color:#888}
+.checklist{position:absolute;top:28%;left:4%;width:55%;display:flex;flex-direction:column;gap:8px}
+.check-item{display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:8px;border:1.5px solid #e0e0e0;cursor:pointer;transition:all 0.25s;background:#fff}
+.check-item:hover{border-color:#0C664D;background:#f9fffe}
+.check-item.checked{border-color:#0C664D;background:#E8F5F0}
+.check-box{width:22px;height:22px;border-radius:5px;border:2px solid #ccc;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.25s}
+.check-item.checked .check-box{border-color:#0C664D;background:#0C664D}
+.check-tick{opacity:0;transition:opacity 0.2s}
+.check-item.checked .check-tick{opacity:1}
+.check-text{font-size:0.95vw;color:#333;font-weight:500}
+.check-sub{font-size:0.8vw;color:#888;margin-top:1px}
+.right-panel{position:absolute;top:22%;right:4%;width:34%;display:flex;flex-direction:column;gap:12px}
+.progress-card{background:#f9f9f9;border-radius:10px;padding:5%}
+.prog-title{font-size:0.9vw;font-weight:600;color:#555;margin-bottom:10px}
+.prog-circles{display:flex;gap:8px;margin-bottom:12px}
+.circle{width:28px;height:28px;border-radius:50%;border:2px solid #e0e0e0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#ccc;transition:all 0.3s}
+.circle.done{border-color:#0C664D;background:#0C664D;color:#fff}
+.prog-msg{font-size:0.8vw;color:#888;line-height:1.4}
+.btn-start{width:100%;background:#ccc;color:#fff;border:none;border-radius:8px;padding:12px;font-size:1vw;font-weight:700;cursor:not-allowed;transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-start.ready{background:#0C664D;cursor:pointer}
+.btn-start.ready:hover{background:#0a5540}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(12,102,77,0.3)}50%{box-shadow:0 0 0 8px rgba(12,102,77,0)}}
+.btn-start.ready{animation:pulse 2s infinite}
+.contact-box{background:#FDF0F1;border-left:3px solid #931926;border-radius:0 8px 8px 0;padding:4% 5%}
+.contact-title{font-size:0.85vw;font-weight:700;color:#931926;margin-bottom:4px}
+.contact-text{font-size:0.78vw;color:#666;line-height:1.4}
+.footer{position:absolute;bottom:0;left:0;right:0;background:#f9f9f9;border-top:1px solid #eee;padding:1.5% 4%;display:flex;justify-content:space-between;align-items:center}
+.footer-label{font-size:10px;color:#888}
+.prog-wrap{display:flex;align-items:center;gap:8px;flex:1;margin:0 20px}
+.prog-track{flex:1;height:4px;background:#e0e0e0;border-radius:2px}
+.prog-fill{height:4px;background:#0C664D;border-radius:2px;transition:width 0.4s}
+.footer-logo{font-size:10px;font-weight:700;color:#0C664D}
+</style>
+<div class="slide">
+  <div class="deco"></div>
+  <div class="section-tag"><span class="tag-pill">Avant de commencer</span></div>
+  <div class="title-area">
+    <div class="main-title">Je suis prêt(e) à démarrer</div>
+    <div class="sub">Cochez chaque point pour déverrouiller le parcours</div>
+  </div>
+  <div class="checklist" id="checklist">
+    <div class="check-item" onclick="toggle(0)">
+      <div class="check-box"><svg class="check-tick" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><div class="check-text">J'ai du temps devant moi (~3h au total, par sessions)</div><div class="check-sub">Je peux faire une pause et reprendre plus tard</div></div>
+    </div>
+    <div class="check-item" onclick="toggle(1)">
+      <div class="check-box"><svg class="check-tick" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><div class="check-text">Je sais que ma progression est sauvegardée automatiquement</div><div class="check-sub">Je peux quitter et reprendre exactement là où j'en suis</div></div>
+    </div>
+    <div class="check-item" onclick="toggle(2)">
+      <div class="check-box"><svg class="check-tick" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><div class="check-text">Je sais qu'un quiz valide chaque module (seuil 70%)</div><div class="check-sub">L'évaluation finale comporte 20 questions, 1 seule tentative</div></div>
+    </div>
+    <div class="check-item" onclick="toggle(3)">
+      <div class="check-box"><svg class="check-tick" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><div class="check-text">En cas de question, je peux contacter mon référent HQSE</div><div class="check-sub">Ou mon responsable d'agence</div></div>
+    </div>
+  </div>
+  <div class="right-panel">
+    <div class="progress-card">
+      <div class="prog-title">Progression de la checklist</div>
+      <div class="prog-circles">
+        <div class="circle" id="ci0">1</div>
+        <div class="circle" id="ci1">2</div>
+        <div class="circle" id="ci2">3</div>
+        <div class="circle" id="ci3">4</div>
+      </div>
+      <div class="prog-msg" id="prog-msg">Cochez tous les points pour déverrouiller le démarrage.</div>
+    </div>
+    <button class="btn-start" id="btn-start" disabled>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#fff" stroke-width="1"/><path d="M5.5 4.5l4 2.5-4 2.5V4.5z" fill="#fff"/></svg>
+      <span id="btn-text">Cochez les 4 points</span>
+    </button>
+    <div class="contact-box">
+      <div class="contact-title">Une question ?</div>
+      <div class="contact-text">Rapprochez-vous de votre référent HQSE ou de votre responsable d'agence avant de démarrer.</div>
+    </div>
+  </div>
+  <div class="footer">
+    <span class="footer-label">Consignes pratiques</span>
+    <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" id="fp" style="width:0%"></div></div><span style="font-size:10px;color:#888" id="fpct">0%</span></div>
+    <span class="footer-logo">S SERVAGROUPE</span>
+  </div>
+</div>
+<script>
+const state=[false,false,false,false];
+const msgs=['Plus que 3 points à cocher.','Plus que 2 points à cocher.','Plus qu\'1 point à cocher.','Tout est bon — vous pouvez démarrer !'];
+function toggle(i){
+  state[i]=!state[i];
+  document.querySelectorAll('.check-item')[i].classList.toggle('checked',state[i]);
+  document.getElementById('ci'+i).classList.toggle('done',state[i]);
+  const n=state.filter(Boolean).length;
+  const pct=Math.round(n/4*100);
+  document.getElementById('fp').style.width=pct+'%';
+  document.getElementById('fpct').textContent=pct+'%';
+  document.getElementById('prog-msg').textContent=n===0?'Cochez tous les points pour déverrouiller le démarrage.':msgs[n-1];
+  const btn=document.getElementById('btn-start');
+  const ready=n===4;
+  btn.classList.toggle('ready',ready);
+  btn.disabled=!ready;
+  document.getElementById('btn-text').textContent=ready?'Démarrer le Module 1 →':'Encore '+(4-n)+' point'+(4-n>1?'s':'');
+}
+</script>

@@ -1,0 +1,129 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.slide{width:100%;aspect-ratio:16/9;background:#fff;font-family:'Inter',Arial,sans-serif;position:relative;overflow:hidden;border:1px solid #e8e8e8;border-radius:8px}
+.deco{position:absolute;top:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:#f0f0f0;opacity:0.5}
+.section-tag{position:absolute;top:4%;left:4%;display:flex;align-items:center;gap:6px}
+.tag-bar{width:26px;height:3px;background:#0C664D;border-radius:2px}
+.tag-text{font-size:10px;font-weight:700;color:#0C664D;letter-spacing:0.8px;text-transform:uppercase}
+.title-area{position:absolute;top:11%;left:4%}
+.main-title{font-size:2.6vw;font-weight:800;color:#0C664D;margin-bottom:0.3%}
+.sub{font-size:1vw;color:#888}
+.left-col{position:absolute;top:28%;left:4%;width:46%;display:flex;flex-direction:column;gap:6px}
+.step{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:7px;cursor:pointer;border:1.5px solid transparent;transition:all 0.2s}
+.step:hover{background:#f5f5f5}
+.step.active{background:#E8F5F0;border-color:#0C664D}
+.step.active-r{background:#FDF0F1;border-color:#931926}
+.step-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0}
+.ng{background:#0C664D}.nr{background:#931926}.nfin{background:#646567}
+.step-info{flex:1}
+.step-title{font-size:1vw;font-weight:700;color:#222}
+.step-desc{font-size:0.8vw;color:#888}
+.dur-wrap{display:flex;align-items:center;gap:6px}
+.dur-bar{height:3px;border-radius:2px;transition:width 0.6s ease}
+.dur-label{font-size:0.75vw;font-weight:600;color:#999;white-space:nowrap}
+.right-col{position:absolute;top:22%;right:4%;width:44%;height:70%;background:#f9f9f9;border-radius:10px;padding:5%;display:flex;flex-direction:column;justify-content:center}
+.detail-tag{font-size:9px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:8px}
+.detail-title{font-size:1.6vw;font-weight:800;margin-bottom:3%}
+.detail-items{display:flex;flex-direction:column;gap:7px}
+.detail-item{display:flex;align-items:flex-start;gap:8px}
+.d-dot{width:6px;height:6px;border-radius:50%;margin-top:4px;flex-shrink:0}
+.d-text{font-size:0.88vw;color:#444;line-height:1.35}
+.detail-quiz{background:#fff;border-radius:6px;padding:8px 12px;margin-top:12px;display:flex;align-items:center;gap:8px;border:1px solid #e0e0e0}
+.quiz-label{font-size:0.8vw;color:#666}
+.quiz-val{font-size:0.8vw;font-weight:700}
+.footer{position:absolute;bottom:0;left:0;right:0;background:#f9f9f9;border-top:1px solid #eee;padding:1.5% 4%;display:flex;justify-content:space-between;align-items:center}
+.footer-label{font-size:10px;color:#888}
+.prog-wrap{display:flex;align-items:center;gap:8px;flex:1;margin:0 20px}
+.prog-track{flex:1;height:4px;background:#e0e0e0;border-radius:2px}
+.prog-fill{height:4px;width:22%;background:#0C664D;border-radius:2px}
+.footer-logo{font-size:10px;font-weight:700;color:#0C664D}
+</style>
+<div class="slide">
+  <div class="deco"></div>
+  <div class="section-tag"><div class="tag-bar"></div><span class="tag-text">Parcours</span></div>
+  <div class="title-area">
+    <div class="main-title">Votre parcours en 5 modules</div>
+    <div class="sub">Cliquez sur un module pour découvrir son contenu</div>
+  </div>
+  <div class="left-col" id="steps">
+    <div class="step active" data-i="0" onclick="select(0)">
+      <div class="step-num ng">1</div>
+      <div class="step-info">
+        <div class="step-title">Les enjeux de la prévention</div>
+        <div class="dur-wrap"><div class="dur-bar" style="width:52px;background:#0C664D"></div><span class="dur-label">25 min</span></div>
+      </div>
+    </div>
+    <div class="step" data-i="1" onclick="select(1)">
+      <div class="step-num nr">2</div>
+      <div class="step-info">
+        <div class="step-title">Le cadre légal</div>
+        <div class="dur-wrap"><div class="dur-bar" style="width:62px;background:#931926"></div><span class="dur-label">30 min</span></div>
+      </div>
+    </div>
+    <div class="step" data-i="2" onclick="select(2)">
+      <div class="step-num ng">3</div>
+      <div class="step-info">
+        <div class="step-title">Postes à risques &amp; suivi médical</div>
+        <div class="dur-wrap"><div class="dur-bar" style="width:72px;background:#0C664D"></div><span class="dur-label">35 min</span></div>
+      </div>
+    </div>
+    <div class="step" data-i="3" onclick="select(3)">
+      <div class="step-num nr">4</div>
+      <div class="step-info">
+        <div class="step-title">Les particularités du travail temporaire</div>
+        <div class="dur-wrap"><div class="dur-bar" style="width:62px;background:#931926"></div><span class="dur-label">30 min</span></div>
+      </div>
+    </div>
+    <div class="step" data-i="4" onclick="select(4)">
+      <div class="step-num ng">5</div>
+      <div class="step-info">
+        <div class="step-title">Prévenir les risques en entreprise</div>
+        <div class="dur-wrap"><div class="dur-bar" style="width:82px;background:#0C664D"></div><span class="dur-label">40 min</span></div>
+      </div>
+    </div>
+    <div class="step" data-i="5" onclick="select(5)">
+      <div class="step-num nfin">✓</div>
+      <div class="step-info">
+        <div class="step-title">Évaluation finale</div>
+        <div class="dur-wrap"><div class="dur-bar" style="width:42px;background:#646567"></div><span class="dur-label">20 min · seuil 70%</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="right-col" id="detail">
+    <div class="detail-tag" id="d-tag" style="color:#0C664D">Module 1 · 25 min</div>
+    <div class="detail-title" id="d-title" style="color:#0C664D">Les enjeux de la prévention</div>
+    <div class="detail-items" id="d-items"></div>
+    <div class="detail-quiz" id="d-quiz"></div>
+  </div>
+  <div class="footer">
+    <span class="footer-label">Présentation du parcours</span>
+    <div class="prog-wrap"><div class="prog-track"><div class="prog-fill"></div></div><span style="font-size:10px;color:#888">22%</span></div>
+    <span class="footer-logo">S SERVAGROUPE</span>
+  </div>
+</div>
+<script>
+const data=[
+  {tag:'Module 1 · 25 min',title:'Les enjeux de la prévention',color:'#0C664D',dot:'#0C664D',items:['Frise chronologique interactive (1700 → 2024)','Données de sinistralité et mortalité','Portraits de travailleurs victimes','Les acteurs clés de la prévention'],quiz:'5 questions · vrai/faux'},
+  {tag:'Module 2 · 30 min',title:'Le cadre légal',color:'#931926',dot:'#931926',items:['Responsabilité civile, pénale, faute inexcusable','Études de cas jurisprudentiels','Droit de retrait : 5 scénarios à classer','Droit d\'alerte : procédure pas à pas'],quiz:'5 questions · QCM avec feedback'},
+  {tag:'Module 3 · 35 min',title:'Postes à risques & suivi médical',color:'#0C664D',dot:'#0C664D',items:['3 catégories de PàR (I, II, III)','Logigramme SIS / SIA / SIR interactif','Exercice : qualifier 6 fiches de poste','Les 10 facteurs de pénibilité, le C2P'],quiz:'5 questions · drag & drop'},
+  {tag:'Module 4 · 30 min',title:'Les particularités du TT',color:'#931926',dot:'#931926',items:['Sinistralité spécifique aux intérimaires','Tableau EU / ETT : qui fait quoi ?','Coût AT/MP partagé 50/50 depuis 2024','Formation renforcée à la sécurité'],quiz:'5 questions · QCM'},
+  {tag:'Module 5 · 40 min',title:'Prévenir les risques en entreprise',color:'#0C664D',dot:'#0C664D',items:['Les 9 principes de prévention (flip cards)','Le DUER : contenu et mise à jour','Identifier les risques sur photo','Zoom amiante, silice, bruit, risque électrique'],quiz:'5 questions · hotspots photo'},
+  {tag:'Évaluation finale · 20 min',title:'Validation du parcours',color:'#646567',dot:'#646567',items:['20 questions issues de tous les modules','1 seule tentative autorisée','Score minimum 70 % requis','Certificat de complétion automatique'],quiz:'Seuil : 14/20 · 1 tentative'}
+];
+function select(i){
+  document.querySelectorAll('.step').forEach((s,j)=>{
+    s.classList.remove('active','active-r');
+    if(j===i) s.classList.add(i%2===0||i===5?'active':'active-r');
+  });
+  const d=data[i];
+  document.getElementById('d-tag').textContent=d.tag;
+  document.getElementById('d-tag').style.color=d.color;
+  document.getElementById('d-title').textContent=d.title;
+  document.getElementById('d-title').style.color=d.color;
+  document.getElementById('d-items').innerHTML=d.items.map(it=>`<div class="detail-item"><div class="d-dot" style="background:${d.dot}"></div><div class="d-text">${it}</div></div>`).join('');
+  document.getElementById('d-quiz').innerHTML=`<svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="6" stroke="${d.color}" stroke-width="1"/><path d="M6.5 4v3.5M6.5 8.5h.01" stroke="${d.color}" stroke-width="1.1" stroke-linecap="round"/></svg><span class="quiz-label">Quiz : </span><span class="quiz-val" style="color:${d.color}">${d.quiz}</span>`;
+}
+select(0);
+</script>

@@ -1,0 +1,101 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.slide{width:100%;aspect-ratio:16/9;background:#fff;font-family:'Inter',Arial,sans-serif;position:relative;overflow:hidden;border:1px solid #e8e8e8;border-radius:8px}
+.deco{position:absolute;top:-50px;right:-50px;width:220px;height:220px;border-radius:50%;background:#f0f0f0;opacity:0.5}
+.deco2{position:absolute;top:20px;right:60px;width:110px;height:110px;border-radius:50%;background:#e8e8e8;opacity:0.4}
+.deco3{position:absolute;bottom:-30px;right:130px;width:90px;height:90px;border-radius:50%;background:#f5f5f5;opacity:0.6}
+.header{position:absolute;top:0;left:0;right:0;padding:3% 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:8px}
+.logo-box{width:26px;height:26px;background:#0C664D;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff}
+.logo-text{color:#0C664D;font-size:14px;font-weight:700;letter-spacing:0.5px}
+.mod-badge{background:#f5f5f5;border:1px solid #ddd;border-radius:20px;padding:3px 12px;font-size:10px;color:#777;font-weight:500}
+.badge{position:absolute;top:14%;left:5%;background:#E8F5F0;border:1px solid #0C664D;border-radius:20px;padding:3px 12px;font-size:10px;color:#0C664D;font-weight:600}
+.content{position:absolute;top:22%;left:5%;width:50%}
+.title{font-size:3.8vw;font-weight:800;color:#0C664D;line-height:1.1;margin-bottom:2%}
+.subtitle{font-size:1.15vw;color:#555;margin-bottom:5%;line-height:1.4}
+.meta{display:flex;align-items:center;gap:0;margin-bottom:5%}
+.meta-divider{width:1px;height:28px;background:#0C664D;margin:0 14px}
+.meta-item{display:flex;align-items:center;gap:6px}
+.meta-label{font-size:8px;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;display:block}
+.meta-value{font-size:11px;color:#222;font-weight:700}
+.btn{background:#0C664D;color:#fff;border:none;border-radius:6px;padding:10px 20px;font-size:11px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.right-zone{position:absolute;top:14%;right:4%;width:38%;height:70%}
+.img-box{width:100%;height:82%;background:#e8e8e8;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.img-placeholder{text-align:center;color:#aaa;font-size:10px}
+.stats-row{display:flex;gap:8px;margin-top:8px}
+.stat-pill{flex:1;background:#fff;border:1px solid #e0e0e0;border-radius:6px;padding:6px 10px;text-align:center}
+.stat-num{font-size:1.6vw;font-weight:800;color:#931926}
+.stat-label{font-size:0.75vw;color:#888;line-height:1.2}
+.cert-badge{position:absolute;bottom:22%;right:5%;background:#fff;border:1px solid #ddd;border-radius:8px;padding:5px 10px;display:flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+.footer{position:absolute;bottom:0;left:0;right:0;background:#f9f9f9;border-top:1px solid #eee;padding:1.5% 5%;display:flex;justify-content:space-between;align-items:center}
+.footer-label{font-size:10px;color:#888}
+.prog-wrap{display:flex;align-items:center;gap:8px;flex:1;margin:0 20px}
+.prog-track{flex:1;height:4px;background:#e0e0e0;border-radius:2px}
+.prog-fill{height:4px;width:0%;background:#0C664D;border-radius:2px}
+.footer-logo{font-size:10px;font-weight:700;color:#0C664D}
+@keyframes countup{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.count-anim{animation:countup 0.6s ease forwards}
+</style>
+<div class="slide">
+  <div class="deco"></div><div class="deco2"></div><div class="deco3"></div>
+  <div class="header">
+    <div class="logo"><div class="logo-box">S</div><span class="logo-text">SERVAGROUPE</span></div>
+    <div class="mod-badge">Module E-Learning v1.0</div>
+  </div>
+  <div class="badge">Formation Interne</div>
+  <div class="content">
+    <div class="title">Santé &amp; Sécurité<br>au travail</div>
+    <div class="subtitle">Comprendre, agir, protéger — les fondamentaux<br>pour chaque collaborateur de l'agence</div>
+    <div class="meta">
+      <div class="meta-item">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#0C664D" stroke-width="1.5"/><path d="M8 5v3.5l2 1" stroke="#0C664D" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <div><span class="meta-label">Durée estimée</span><span class="meta-value">~3 heures</span></div>
+      </div>
+      <div class="meta-divider"></div>
+      <div class="meta-item">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="#0C664D" stroke-width="1.5"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#0C664D" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <div><span class="meta-label">Public cible</span><span class="meta-value">Consultants &amp; Managers</span></div>
+      </div>
+    </div>
+    <button class="btn">Commencer le parcours →</button>
+  </div>
+  <div class="right-zone">
+    <div class="img-box">
+      <div class="img-placeholder">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="6" fill="#ddd"/><path d="M8 26l7-10 5 6 3-3 5 7H8z" fill="#bbb"/><circle cx="24" cy="13" r="3" fill="#bbb"/></svg>
+        <div style="margin-top:6px">Photo d'accroche</div>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-pill"><div class="stat-num" id="c1">0</div><div class="stat-label">décès/jour<br>en France</div></div>
+      <div class="stat-pill"><div class="stat-num" id="c2">0</div><div class="stat-label">accidents<br>par jour</div></div>
+      <div class="stat-pill"><div class="stat-num" id="c3">0%</div><div class="stat-label">des AT<br>intérimaires</div></div>
+    </div>
+  </div>
+  <div class="cert-badge">
+    <span style="color:#931926;font-size:13px;font-weight:800">✦</span>
+    <div><span style="font-size:9px;font-weight:700;color:#222;display:block">Certification</span><span style="font-size:8px;color:#666">Validée à 100%</span></div>
+  </div>
+  <div class="footer">
+    <span class="footer-label">Introduction au module</span>
+    <div class="prog-wrap"><div class="prog-track"><div class="prog-fill"></div></div><span style="font-size:10px;color:#888">0%</span></div>
+    <span class="footer-logo">S SERVAGROUPE</span>
+  </div>
+</div>
+<script>
+function animCount(el, target, suffix, duration) {
+  let start = 0, step = target / (duration / 16);
+  let t = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = (target > 100 ? '+' : '') + Math.round(start).toLocaleString('fr-FR') + suffix;
+    if (start >= target) clearInterval(t);
+  }, 16);
+}
+setTimeout(() => {
+  animCount(document.getElementById('c1'), 2, '', 800);
+  animCount(document.getElementById('c2'), 1500, '', 1200);
+  animCount(document.getElementById('c3'), 11, '%', 1000);
+}, 400);
+</script>

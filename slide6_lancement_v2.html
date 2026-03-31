@@ -1,0 +1,72 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.slide{width:100%;aspect-ratio:16/9;background:#0C664D;font-family:'Inter',Arial,sans-serif;position:relative;overflow:hidden;border-radius:8px}
+.deco1{position:absolute;top:-70px;left:-70px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,0.05)}
+.deco2{position:absolute;bottom:-80px;right:-60px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,0.05)}
+.deco3{position:absolute;top:15px;right:90px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,0.04)}
+.header{position:absolute;top:0;left:0;right:0;padding:3% 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:8px}
+.logo-box{width:24px;height:24px;background:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#0C664D}
+.logo-text{color:#fff;font-size:13px;font-weight:700;letter-spacing:0.5px}
+.mod-badge{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:3px 12px;font-size:10px;color:rgba(255,255,255,0.7)}
+.content{position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);text-align:center;width:65%}
+.eyebrow{color:#9FE1CB;font-size:0.9vw;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:12px;opacity:0;animation:fadeUp 0.5s 0.3s forwards}
+.main-title{font-size:3.8vw;font-weight:800;color:#fff;line-height:1.1;margin-bottom:10px;opacity:0;animation:fadeUp 0.5s 0.5s forwards}
+.subtitle{font-size:1.1vw;color:rgba(255,255,255,0.72);line-height:1.5;margin-bottom:32px;opacity:0;animation:fadeUp 0.5s 0.7s forwards}
+.btn-wrap{opacity:0;animation:fadeUp 0.5s 0.9s forwards}
+.btn{background:#fff;color:#0C664D;border:none;border-radius:8px;padding:13px 32px;font-size:1.1vw;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;letter-spacing:0.3px;transition:transform 0.15s}
+.btn:hover{transform:scale(1.03)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0.25)}60%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+.btn{animation:pulse 2.2s 1.4s infinite}
+.pills-row{position:absolute;bottom:12%;left:0;right:0;display:flex;justify-content:center;gap:10px}
+.pill{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:5px 14px;font-size:0.82vw;color:rgba(255,255,255,0.75);font-weight:500;opacity:0;transform:translateY(8px)}
+.footer{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.18);padding:1.5% 5%;display:flex;justify-content:space-between;align-items:center}
+.footer-label{font-size:10px;color:rgba(255,255,255,0.45)}
+.prog-wrap{display:flex;align-items:center;gap:8px;flex:1;margin:0 20px}
+.prog-track{flex:1;height:4px;background:rgba(255,255,255,0.18);border-radius:2px}
+.prog-fill{height:4px;width:100%;background:#9FE1CB;border-radius:2px}
+.footer-logo{font-size:10px;font-weight:700;color:#9FE1CB}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pillIn{to{opacity:1;transform:translateY(0)}}
+</style>
+<div class="slide">
+  <div class="deco1"></div><div class="deco2"></div><div class="deco3"></div>
+  <div class="header">
+    <div class="logo"><div class="logo-box">S</div><span class="logo-text">SERVAGROUPE</span></div>
+    <div class="mod-badge">Module E-Learning v1.0</div>
+  </div>
+  <div class="content">
+    <div class="eyebrow">Vous êtes prêt(e) ?</div>
+    <div class="main-title">C'est parti.</div>
+    <div class="subtitle">Dans le Module 1, vous allez découvrir pourquoi<br>la prévention est l'affaire de tous — et surtout la vôtre.</div>
+    <div class="btn-wrap">
+      <button class="btn">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#0C664D" stroke-width="1"/><path d="M5.5 4.5l4 2.5-4 2.5V4.5z" fill="#0C664D"/></svg>
+        Démarrer le Module 1
+      </button>
+    </div>
+  </div>
+  <div class="pills-row" id="pills">
+    <div class="pill" id="p0">1 · Les enjeux</div>
+    <div class="pill" id="p1">2 · Le cadre légal</div>
+    <div class="pill" id="p2">3 · Postes à risques</div>
+    <div class="pill" id="p3">4 · Travail temporaire</div>
+    <div class="pill" id="p4">5 · Prévention</div>
+    <div class="pill" id="p5" style="border-color:rgba(159,225,203,0.4);color:#9FE1CB">✓ Évaluation</div>
+  </div>
+  <div class="footer">
+    <span class="footer-label">Lancement du parcours</span>
+    <div class="prog-wrap"><div class="prog-track"><div class="prog-fill"></div></div><span style="font-size:10px;color:rgba(255,255,255,0.5)">100%</span></div>
+    <span class="footer-logo">S SERVAGROUPE</span>
+  </div>
+</div>
+<script>
+[0,1,2,3,4,5].forEach(i=>{
+  setTimeout(()=>{
+    const p=document.getElementById('p'+i);
+    p.style.animation='pillIn 0.4s ease forwards';
+  },1100+i*120);
+});
+</script>
